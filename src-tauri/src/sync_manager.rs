@@ -34,6 +34,7 @@ impl Default for FileSyncManager {
 }
 
 impl FileSyncManager {
+    /// 空のファイル同期マネージャーを新規作成する
     pub fn new() -> Self {
         Self {
             files: HashMap::new(),

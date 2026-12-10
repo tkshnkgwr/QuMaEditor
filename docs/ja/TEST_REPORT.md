@@ -4,8 +4,8 @@
 
 ## 1. テスト実施概要
 
-- **実施日**: 2026-11-20
-- **対象バージョン**: v1.5.7 (Release)
+- **実施日**: 2026-12-10
+- **対象バージョン**: v1.5.9 (Release)
 - **実施環境**: Windows 11 / Node.js v26.4 / Rust 1.100 / Tauri v2
 
 ---
@@ -17,12 +17,12 @@
 | 1  | **Rust コード整形検証**     | `cargo fmt --manifest-path src-tauri/Cargo.toml --check`                         | ✅ PASS (0 diff)   |
 | 2  | **Rust コンパイル・型検証** | `cargo check --manifest-path src-tauri/Cargo.toml`                               | ✅ PASS (0 errors) |
 | 3  | **Rust Clippy 品質検証**    | `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings` | ✅ PASS (0 warns)  |
-| 4  | **Rust ユニットテスト検証** | `npm run test:rust`                                                              | ✅ PASS (44/44 ok) |
+| 4  | **Rust ユニットテスト検証** | `npm run test:rust`                                                              | ✅ PASS (46/46 ok) |
 | 5  | **TypeScript 型検証**       | `npm run lint`                                                                   | ✅ PASS (0 errors) |
 
 ---
 
-## 3. Rust ユニットテスト詳細結果 (全44件 PASS)
+## 3. Rust ユニットテスト詳細結果 (全46件 PASS)
 
 | ID    | テスト関数名                                                         | モジュール                  | 検証内容                                                             | 結果     |
 | :---- | :------------------------------------------------------------------- | :-------------------------- | :------------------------------------------------------------------- | :------- |

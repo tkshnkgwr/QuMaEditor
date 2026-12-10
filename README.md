@@ -3,8 +3,8 @@
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-blue?logo=tauri)](https://tauri.app/)
 [![Rust](https://img.shields.io/badge/Rust-1.80+-orange?logo=rust)](https://www.rust-lang.org/)
 [![React](https://img.shields.io/badge/React-v19-61dafb?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-v5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
-[![Version](https://img.shields.io/badge/Version-v1.5.8-green)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-v7-3178c6?logo=typescript)](https://www.typescriptlang.org/)
+[![Version](https://img.shields.io/badge/Version-v1.5.10-green)](package.json)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 **English** | [日本語版 (Japanese)](README_JA.md)
@@ -36,7 +36,7 @@ Designed to eliminate visual and auditory distractions during writing and techni
 - **Zen Writing Mode (<kbd>Ctrl + Shift + Z</kbd>)**: Hides the title bar, toolbar, sidebar, and status bar, turning your screen into a distraction-free writing sanctuary.
 - **Current Line Focus Mode**: Highlights the active cursor line while gently dimming surrounding lines to keep your eyes locked on your current sentence.
 - **Pomodoro Focus Timer (`FocusTimer`)**: Built-in 25m focus + 5m short break + 15m long break timer cycle with serene Web Audio sine-wave chord chimes and session completion counters (🍅 × N).
-- **Zero-Dependency Ambient Soundscape Synthesizer (`AmbientSound`)**: Engineered entirely with the Web Audio API without requiring any external audio files (0KB asset overhead). Synthesizes real-time soundscapes fully offline: Gentle Rain, White Noise, Brook Stream, Forest Breeze, and Cosmic Meditation Drone.
+- **Zero-Dependency Ambient Soundscape Synthesizer (`AmbientSound`)**: Engineered entirely with the Web Audio API without requiring any external audio files (0KB asset overhead). Synthesizes real-time soundscapes fully offline: Gentle Rain, White Noise, Pink Noise, Brook Stream, Forest Breeze, and Cosmic Meditation Drone.
 
 ### 3. ⚡ ~35MB RAM Footprint & Zero-Latency Rust Native Power
 Eliminating the sluggishness and resource hogging common to Electron-based editors:
@@ -59,7 +59,7 @@ Equipped with all the expressive capabilities required for specifications and so
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Storage & File Management** | LocalStorage document manager (search, tags, favorites), disk file read/write, automated local backups & revision history (diff preview & rollback), multi-encoding auto-detection (UTF-8, Shift_JIS, EUC-JP), line-ending normalization (CRLF, LF) |
 | **Editor & Writing Assistance** | Floating inline Find & Replace bar (`Ctrl+F` / `Ctrl+H`, case/word/regex options), collapsible heading outline (H1~H5 expand/collapse), Tab indentation & nested list nesting, Undo/Redo formatting integration, advanced PowerShell syntax highlighting |
-| **Deep Focus (Zen Mode)**     | Zen fullscreen focus mode, current line focus highlight, Pomodoro timer (🍅 counter & chord chime notification, preserved across Zen toggle), Web Audio real-time ambient soundscapes (Rain, White Noise, Brook, Breeze, Cosmic Drone) |
+| **Deep Focus (Zen Mode)**     | Zen fullscreen focus mode, current line focus highlight, Pomodoro timer (🍅 counter & chord chime notification, preserved across Zen toggle), Web Audio real-time ambient soundscapes (Rain, White Noise, Pink Noise, Brook, Breeze, Cosmic Drone) |
 | **Preview & Rendering**       | Rust native HTML rendering (zero-overhead unmounted preview in editor-only mode), Next-Gen synchronous Mermaid preview (zoom, fullscreen, SVG save), Obsidian compatibility (callouts, highlights, wikilinks), side-by-side dual-pane split view, graphical diff viewer |
 | **AI Summaries & Proofreading** | Google Gemini API document summarization (custom API key) + offline extractive summarizer, asynchronous Rust Japanese proofreading & syntax linting (particles, typos, unclosed brackets), live document statistics modal |
 | **Export & Publishing**       | Standalone self-contained HTML export (embedded Mermaid & styles), PDF export (print-optimized CSS), raw Markdown export                                                                                      |
@@ -72,8 +72,8 @@ Equipped with all the expressive capabilities required for specifications and so
 | :------------------------- | :--------------------------------------------------------------------------------- |
 | **Supported OS**           | Windows 10 / 11 (x64)                                                              |
 | **Application Framework**  | [Tauri v2](https://v2.tauri.app/) (Rust 1.80+)                                     |
-| **Frontend**               | React 19, TypeScript 5.8, Vite, Tailwind CSS v4, Lucide Icons, Pele (Mermaid SVG)  |
-| **Backend (Rust)**         | pulldown-cmark, syntect, ropey, similar, notify, encoding_rs, zip, memmap2, ignore |
+| **Frontend**               | React 19, TypeScript 7.0, Vite 8, Tailwind CSS v4, Lucide Icons, Pele (Mermaid SVG)        |
+| **Backend (Rust)**         | pulldown-cmark, syntect, ropey, similar, notify, encoding_rs, zip, memmap2, ignore, winreg |
 | **Audio Synthesis Engine** | Web Audio API (Native DSP, 0KB external assets)                                    |
 
 ---
@@ -104,7 +104,7 @@ npm install
 # Start local dev server and desktop app
 npm run tauri dev
 
-# Build production Windows installer (.msi / .exe)
+# Build production Windows installer (NSIS .exe)
 npm run tauri build
 ```
 

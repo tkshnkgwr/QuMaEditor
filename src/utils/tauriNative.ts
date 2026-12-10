@@ -292,8 +292,8 @@ export async function highlightCodeNative(_code: string, _language: string): Pro
  */
 export async function openFolderNative(filePath: string): Promise<boolean> {
   try {
-    const result = await invoke<boolean>('open_folder_native', { filePath });
-    return result;
+    const res = await commands.openFolderNative(filePath);
+    return res.status === 'ok' ? res.data : false;
   } catch (err) {
     console.warn('openFolderNative failed:', err);
     return false;

@@ -172,6 +172,7 @@ mod imp {
         Ok(())
     }
 
+    /// Windows レジストリおよび SendTo フォルダから現在の連携状態を取得する
     pub fn detect_current_state() -> ShellIntegrationState {
         let hkcu = RegKey::predef(HKEY_CURRENT_USER);
         let md_key = md_context_menu_subkey();
@@ -183,6 +184,7 @@ mod imp {
         }
     }
 
+    /// Windows レジストリおよび SendTo フォルダへ指定された連携状態を適用する
     pub fn apply_state(state: &ShellIntegrationState) -> Result<ShellIntegrationState, String> {
         let exe_path = std::env::current_exe()
             .map_err(|e| format!("実行ファイルパスの取得に失敗しました: {e}"))?;
@@ -219,6 +221,7 @@ mod imp {
 mod imp {
     use super::ShellIntegrationState;
 
+    /// Windows レジストリおよび SendTo フォルダから現在の連携状態を取得する
     pub fn detect_current_state() -> ShellIntegrationState {
         ShellIntegrationState {
             is_supported: false,
@@ -227,6 +230,7 @@ mod imp {
         }
     }
 
+    /// 非 Windows 環境では変更を行わず非対応状態を返す
     pub fn apply_state(_state: &ShellIntegrationState) -> Result<ShellIntegrationState, String> {
         Ok(detect_current_state())
     }

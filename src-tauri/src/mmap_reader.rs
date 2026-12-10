@@ -53,25 +53,30 @@ pub fn mmap_read_file_chunk_native(
         });
     }
 
-    let offset_u64 = offset.max(0.0) as u64;
+    if !offset.is_finite() || offset < 0.0 {
+        return Err("無効なオフセットが指定されました".to_string());
+    }
+
+    let offset_u64 = offset as u64;
     if offset_u64 >= metadata.len() {
         return Ok(MmapChunkResult {
             chunk_text: String::new(),
             total_file_size,
-            loaded_offset: offset,
+            loaded_offset: offset_u64 as f64,
             loaded_length: 0,
             is_eof: true,
         });
     }
 
     // OS 仮想メモリへのゼロコピーマッピング
+    // SAFETY: 読み取り専用で開いたファイルハンドルをマッピングし、スライス参照はこの関数内でのみ短時間使用する。
     let mmap = unsafe {
         MmapOptions::new()
             .map(&file)
             .map_err(|e| format!("メモリマップ作成失敗: {}", e))?
     };
 
-    let start = offset_u64 as usize;
+    let start = std::cmp::min(offset_u64 as usize, mmap.len());
     let available_len = mmap.len().saturating_sub(start);
     let read_len = std::cmp::min(length as usize, available_len);
     let end = start + read_len;

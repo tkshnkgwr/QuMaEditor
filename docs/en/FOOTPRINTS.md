@@ -16,7 +16,7 @@ By combining Tauri v2 with a Rust native backend, QuMaEditor achieves drasticall
 | **Text Diff Computation**  | < 5 ms                 | **< 2 ms**                        | Fast LCS via `similar` crate                      |
 | **Inverted Index Search**  | < 1 ms                 | **< 1 ms**                        | Fast word index via `LazyLock`                    |
 | **Keyword Highlighting**   | Instant (< 16 ms)      | **< 2 ms**                        | Fast regex parsing via `HighlightText`            |
-| **Direct PDF Export**      | One-click instant      | **~ 0.01s**                       | Instant export without print dialog               |
+| **Standalone HTML Export** | One-click instant      | **~ 0.01s**                       | Instant single-file HTML export via Rust          |
 
 ---
 

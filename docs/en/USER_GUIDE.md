@@ -2,13 +2,13 @@
 
 **English** | [日本語版](../ja/USER_GUIDE.md)
 
-## 1. UI Components Overview (v1.5.7)
+## 1. UI Components Overview (v1.5.9)
 
 QuMaEditor features an intuitive Windows desktop-native layout:
 
 1. **Title Bar (Header)**:
    - Left: Sidebar toggle, editable document title, encoding badge (`UTF-8`, `Shift_JIS`, `EUC-JP`), line-ending badge (`LF`, `CRLF`), character and line counters.
-   - Right: Focus timer (🍅 Pomodoro), ambient sound BGM controls, line focus toggle, theme toggle (Light/Dark/System), version info (`v1.5.7`), settings button, native window controls.
+   - Right: Focus timer (🍅 Pomodoro), ambient sound BGM controls, line focus toggle, theme toggle (Light/Dark/System), version info (`v1.5.9`), settings button, native window controls.
    - Sub-bar: File / Template / Help dropdown menus (including "Backups & History..." and "Diff Comparison..."), view mode switcher (Split / Editor Only / Preview Only), Zen Mode toggle.
 2. **Left Sidebar (Sidebar & Outline)**:
    - **📁 Documents Tab**: Switch, search, tag-filter, favorite, and manage active/stored documents.
@@ -83,6 +83,9 @@ A multi-tasking workspace enabling you to view, compare, and edit two Markdown d
 ### Opening Files
 
 - Open files via "File > Open (Ctrl+O)", **Drag & Drop from Explorer**, or right-click "Open with QuMaEditor".
+- **Windows Explorer Integration (`.md` only)**: Toggle the following UAC-free integrations anytime from Settings > "General & Appearance":
+  - `.md` file right-click "Open with QuMaEditor" & "Open with" menu registration/removal.
+  - "SendTo" menu shortcut addition/removal (supports opening multiple files at once).
 - Character encoding is auto-detected (UTF-8, Shift_JIS, EUC-JP) with zero garbled text.
 - Drag & drop text files (`.md`, `.txt`) to open as new tabs; drop images to insert Data URLs.
 

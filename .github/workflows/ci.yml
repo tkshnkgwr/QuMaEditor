@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Rust stable
@@ -35,7 +35,7 @@ jobs:
           workspaces: "src-tauri -> target"
 
       - name: Install Frontend Dependencies
-        run: npm install
+        run: npm ci --legacy-peer-deps
 
       - name: Generate Specta TypeScript Bindings
         run: npm run gen:specta

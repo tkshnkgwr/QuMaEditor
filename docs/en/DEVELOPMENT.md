@@ -101,6 +101,7 @@
 │   │   ├── rope_buffer.rs          # Large file Rope buffer management via ropey
 │   │   ├── search.rs               # Inverted index & parallel rayon workspace search
 │   │   ├── sync_manager.rs         # Disk file & LocalStorage bi-directional sync manager
+│   │   ├── shell_integration.rs    # .md-only Windows Explorer integration via winreg
 │   │   └── workspace_scanner.rs    # Parallel workspace tree scanner via ignore
 │   ├── Cargo.toml                  # Rust dependencies & build profile
 │   ├── common_controls_v6.manifest # Windows Common Controls v6 manifest

@@ -76,11 +76,13 @@ export function useWindowDragDrop({
 
   // Tauri ネイティブ Window Drag & Drop イベントリスナー
   useEffect(() => {
+    let cancelled = false;
     let unlisten: (() => void) | undefined;
     const setupDragDropListener = async () => {
       try {
         const win = getCurrentWebviewWindow();
-        unlisten = await win.onDragDropEvent(async (event) => {
+        const fn = await win.onDragDropEvent(async (event) => {
+          if (cancelled) return;
           const payload = event.payload;
           if (payload.type === 'drop') {
             setIsAppDraggingOver(false);
@@ -93,6 +95,11 @@ export function useWindowDragDrop({
             setIsAppDraggingOver(false);
           }
         });
+        if (cancelled) {
+          fn();
+        } else {
+          unlisten = fn;
+        }
       } catch (e) {
         console.log('Tauri dragDropEvent listen error:', e);
       }
@@ -100,6 +107,7 @@ export function useWindowDragDrop({
 
     setupDragDropListener();
     return () => {
+      cancelled = true;
       if (unlisten) unlisten();
     };
   }, [handleDroppedPaths]);

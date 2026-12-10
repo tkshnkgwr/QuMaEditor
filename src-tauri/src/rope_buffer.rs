@@ -34,6 +34,7 @@ impl Default for RopeBufferManager {
 }
 
 impl RopeBufferManager {
+    /// 空の Rope バッファマネージャーを新規作成する
     pub fn new() -> Self {
         Self {
             buffers: HashMap::new(),

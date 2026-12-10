@@ -168,21 +168,28 @@ export function useFileWatcher({ currentDoc, onReloadFile, saveStatus }: UseFile
     const filePath = currentDoc?.filePath;
     if (!filePath || currentDoc.isRemote) return;
 
+    let cancelled = false;
     let unlistenFn: (() => void) | null = null;
     let fallbackIntervalId: ReturnType<typeof setInterval> | null = null;
 
     // ネイティブ監視の登録
     commands.watchFileNative(filePath).then((res) => {
+      if (cancelled) {
+        commands.unwatchFileNative(filePath).catch(() => {});
+        return;
+      }
       if (res.status !== 'ok') {
         fallbackIntervalId = setInterval(() => checkFileUpdate(filePath), 5000);
       }
     }).catch((err) => {
+      if (cancelled) return;
       console.warn('[NativeFileWatcher] watchFileNative 失敗、フォールバック監視へ切替:', err);
       fallbackIntervalId = setInterval(() => checkFileUpdate(filePath), 5000);
     });
 
     // Tauri イベント native-file-changed の購読
     listen<{ file_path: string; mtime_ms: number }>('native-file-changed', async (event) => {
+      if (cancelled) return;
       const changedPath = event.payload.file_path;
       // 現在開いているファイルと一致し、再読み込み中でない場合
       if (
@@ -198,10 +205,15 @@ export function useFileWatcher({ currentDoc, onReloadFile, saveStatus }: UseFile
         }
       }
     }).then((unlisten) => {
-      unlistenFn = unlisten;
+      if (cancelled) {
+        unlisten();
+      } else {
+        unlistenFn = unlisten;
+      }
     });
 
     return () => {
+      cancelled = true;
       if (unlistenFn) {
         unlistenFn();
       }

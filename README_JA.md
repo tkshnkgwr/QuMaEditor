@@ -2,7 +2,7 @@
 
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-blue)](https://v2.tauri.app/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb)](https://react.dev/)
-[![Version](https://img.shields.io/badge/Version-v1.5.8-green)](package.json)
+[![Version](https://img.shields.io/badge/Version-v1.5.10-green)](package.json)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 [English Version](README.md) | **日本語版**
@@ -34,7 +34,7 @@ QuMaEditor は **LocalStorage に直結した統合ドキュメントマネー�
 - **Zen 集中執筆モード (<kbd>Ctrl + Shift + Z</kbd>)**: タイトルバー、ツールバー、サイドバー、ステータスバーをすべて非表示にし、画面全体を純粋な執筆空間へ昇華。
 - **現在行フォーカス (Focus Mode)**: 現在カーソルがある入力行のみをハイライトし、前後の行を薄暗く減光（Dim）表示。
 - **ポモドーロタイマー (FocusTimer)**: 25分集中＋5分小休憩＋15分長休憩のタイマーサイクル。作業完了時には Web Audio API による澄んだ和音チャイム（ベル音）で通知し、達成セッション数（🍅 × N）をカウント。
-- **ゼロ依存・リアルタイム環境音シンセサイザー (AmbientSound)**: 外部音声ファイル（MP3等）を一切使わず（アセット容量 0KB）、Web Audio API のプログラマブル音響合成により雨音、ホワイトノイズ、小川のせせらぎ、森のそよ風、宇宙ドローンをオフラインでリアルタイム生成・再生。
+- **ゼロ依存・リアルタイム環境音シンセサイザー (AmbientSound)**: 外部音声ファイル（MP3等）を一切使わず（アセット容量 0KB）、Web Audio API のプログラマブル音響合成により雨音、ホワイトノイズ、ピンクノイズ、小川のせせらぎ、森のそよ風、宇宙ドローンをオフラインでリアルタイム生成・再生。
 
 ### 3. ⚡ メモリわずか ~35MB ＆ ゼロレイテンシの Rust ネイティブパワー
 Electron 製エディタにありがちな「重い・メモリを食う・起動が遅い」を根本から解決しました。
@@ -57,7 +57,7 @@ Electron 製エディタにありがちな「重い・メモリを食う・起�
 | :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **ストレージ & ファイル** | LocalStorage ドキュメント管理（検索・タグ・お気に入り）、PC実ファイル保存・読込、自動バックアップ＆リビジョン履歴（差分プレビュー・復元）、文字コード自動判別（UTF-8, Shift_JIS, EUC-JP）、改行コード正規化（CRLF, LF） |
 | **エディタ & 執筆補助**   | エディタ内インライン検索・一括置換（`Ctrl+F` / `Ctrl+H`、大文字小文字・単語一致・正規表現）、見出しアウトライン（H1〜H5折りたたみ・展開）、Tab インデント＆箇条書き階層化、文字装飾 Undo/Redo 連動、PowerShell 構文ハイライト強化 |
-| **集中執筆 (Zen Mode)**   | Zen フルスクリーン集中モード、現在行ハイライトフォーカス、ポモドーロタイマー（🍅 カウント＆和音ベル通知、Zen切替時も状態保持）、Web Audio リアルタイム環境音 BGM（雨音・ホワイトノイズ・せせらぎ・風・瞑想ドローン） |
+| **集中執筆 (Zen Mode)**   | Zen フルスクリーン集中モード、現在行ハイライトフォーカス、ポモドーロタイマー（🍅 カウント＆和音ベル通知、Zen切替時も状態保持）、Web Audio リアルタイム環境音 BGM（雨音・ホワイトノイズ・ピンクノイズ・せせらぎ・風・瞑想ドローン） |
 | **プレビュー & 描画**     | Rust ネイティブ高速 HTML レンダリング（編集専用時は裏プレビュー完全アンマウント）、次世代 Mermaid 同期描画（ズーム・全画面・SVG 保存）、Obsidian 互換（コールアウト・ハイライト・Wikiリンク）、デュアルペイン 2 画面並列比較編集、ドキュメント差分比較 (Diff Viewer) |
 | **AI 要約 & 品質校正**    | Google Gemini API 自動要約（APIキー自由指定）＋ オフライン要約エンジン、Rust 非同期日本語校正＆記法 Lint（助詞連続・表記ゆれ・未閉じ括弧検出）、詳細統計モーダル（文字数・単語数・読了目安時間）              |
 | **出力 & エクスポート**   | スタンドアロン HTML 出力（Mermaid・スタイル完全内包）、PDF 出力（印刷ダイアログ最適化）、Markdown エクスポート                                                                                              |
@@ -70,8 +70,8 @@ Electron 製エディタにありがちな「重い・メモリを食う・起�
 | :--------------------- | :--------------------------------------------------------------------------------- |
 | **対応 OS**            | Windows 10 / 11 (x64)                                                              |
 | **フレームワーク**     | [Tauri v2](https://v2.tauri.app/) (Rust 1.80+)                                     |
-| **フロントエンド**     | React 19, TypeScript 5.8, Vite, Tailwind CSS v4, Lucide Icons, Pele (Mermaid SVG)  |
-| **バックエンド (Rust)**| pulldown-cmark, syntect, ropey, similar, notify, encoding_rs, zip, memmap2, ignore |
+| **フロントエンド**     | React 19, TypeScript 7.0, Vite 8, Tailwind CSS v4, Lucide Icons, Pele (Mermaid SVG)        |
+| **バックエンド (Rust)**| pulldown-cmark, syntect, ropey, similar, notify, encoding_rs, zip, memmap2, ignore, winreg |
 | **音響合成エンジン**   | Web Audio API (Native DSP, 外部アセット 0KB)                                       |
 
 ---
@@ -102,7 +102,7 @@ npm install
 # 開発サーバーおよびデスクトップアプリの起動
 npm run tauri dev
 
-# リリースビルド（Windows インストーラー .msi / .exe の生成）
+# リリースビルド（Windows NSIS インストーラー .exe の生成）
 npm run tauri build
 ```
 

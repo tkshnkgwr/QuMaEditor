@@ -4,6 +4,33 @@
 
 QuMaEditor の主要な変更点およびリリース履歴です。
 
+## [1.5.10] - 2026-12-10
+
+### 🚀 Vite 8 / TypeScript 7 刷新・安全性強化・Editor 分割 & RustDoc 100% 達成 (v1.5.10)
+
+- **フロントエンドツールチェーン全面刷新 & CI 強化**:
+  - **Vite 8 (Rolldown)**・**TypeScript 7.0**・`@google/genai` 3.x・`lucide-react` 1.x・`@types/node` 26.x へメジャーアップグレードし、プロダクションビルドを約 10 倍高速化（約 16 秒 → 約 1.5〜3 秒）。
+  - GitHub Actions（`ci.yml` / `release.yml`）を Node.js 22・`npm ci --legacy-peer-deps`・`release.yml` での `cargo clippy` 強制実行へ強化し、`.npmrc` / `.gitattributes` を配置。
+- **安全性・堅牢性強化 & リファクタリング**:
+  - `mmap_reader.rs` のオフセット境界値ガード・ファイル縮小時のクランプ・`// SAFETY:` 追記、`html_renderer.rs` の本番 `.unwrap()` 完全排除、未使用 `log` クレート削除。
+  - `useFileWatcher.ts` / `useWindowDragDrop.ts` / `App.tsx` の非同期 Tauri リスナーへキャンセルフラグを導入しリークを防止。
+  - アプリ全体を保護する `ErrorBoundary.tsx` を導入し、`openFolderNative` を Specta 生成コマンドへ統一。
+  - `Editor.tsx` から Front Matter・AI 要約パネルを `EditorFrontMatterPanel.tsx` へ切り出し（1,058行 → 759行）。
+  - RustDoc 公開要素網羅率 **100.0%（150/150）**・モジュールヘッダ **100.0%（23/23）** を達成し、日英ドキュメントを全面同期。
+
+## [1.5.9] - 2026-12-10
+
+### 🪟 `.md` 専用 Windows エクスプローラー連携設定 & 依存パッケージ最新化・ビルド高速化 (v1.5.9)
+
+- **Windows エクスプローラー連携（`.md` 専用）を設定画面から ON/OFF 管理可能に (`shell_integration.rs`, `GeneralTab.tsx`)**:
+  - 従来の起動時自動登録（全ファイル `*` 対象）を撤去し、環境設定「基本・外観」タブから管理者権限不要（`HKCU` / `%APPDATA%`）で任意に登録・解除できるよう刷新。
+  - **`.md` ファイル右クリック「QuMaEditorで開く」＆「プログラムから開く（エディタで開く）」候補** の一括 ON/OFF に対応（旧 `*` キーが残っている場合は適用時に自動クリーンアップ）。
+  - **「送る (SendTo)」メニュー** への追加・削除に対応し、CLI 引数の複数ファイル一括受け取り（`argv[1..]`）もサポート。
+- **依存クレート・フロントエンドツールチェーンの全面最新化 (`Cargo.lock`, `package.json`, `.github/workflows/`)**:
+  - Rust 依存クレートを最新互換版へ一括更新（`tauri 2.13.0`, `wry 0.58.2`, `winreg 0.55` 導入等）。
+  - フロントエンドを **Vite 8 (Rolldown)**・**TypeScript 7.0**・`@google/genai` 3.x・`lucide-react` 1.x へメジャーアップグレードし、プロダクションビルド時間を約 16 秒 → 約 1.5 秒へ大幅に高速化。
+  - GitHub Actions（CI / Release）の Node.js を `22` へ更新し、`.npmrc` および `npm ci --legacy-peer-deps` で依存解決を安定化。
+
 ## [1.5.8] - 2026-11-27
 
 ### 🎵 環境音シンセサイザー刷新・ピンクノイズ追加 & 折り返し行番号・現在行フォーカス追従修正 (v1.5.8)

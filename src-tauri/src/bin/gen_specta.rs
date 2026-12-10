@@ -1,3 +1,5 @@
+//! Specta を用いて Rust Tauri コマンドから TypeScript 型定義 (`src/bindings.ts`) を生成する補助バイナリ。
+
 use quma_editor_lib::commands;
 
 fn main() {
@@ -61,7 +63,7 @@ fn main() {
     builder
         .export(
             specta_typescript::Typescript::default(),
-            target_path.to_str().unwrap(),
+            target_path.to_string_lossy().as_ref(),
         )
         .expect("Specta TS 型定義のエクスポートに失敗しました");
 

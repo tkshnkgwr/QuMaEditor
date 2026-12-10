@@ -83,6 +83,7 @@ pub fn export_specta_types() {
         .expect("Specta TS 型定義のエクスポートに失敗しました");
 }
 
+/// Release ビルド時は Specta 型定義エクスポートを行わない（no-op）
 #[cfg(not(debug_assertions))]
 pub fn export_specta_types() {}
 

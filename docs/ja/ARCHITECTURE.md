@@ -180,6 +180,7 @@ graph TD
 | `mermaid_validator` | [`src-tauri/src/mermaid_validator.rs`](../../src-tauri/src/mermaid_validator.rs) | Mermaid コードの構文事前検証、ダイアグラム種別判定、および SHA-256 ハッシュ計算による SVG キャッシュ最適化 |
 | `mmap_reader`       | [`src-tauri/src/mmap_reader.rs`](../../src-tauri/src/mmap_reader.rs)             | `memmap2` を用いた OS 仮想メモリページキャッシュ直結・GB級巨大ファイルゼロコピー瞬時オープン               |
 | `workspace_scanner` | [`src-tauri/src/workspace_scanner.rs`](../../src-tauri/src/workspace_scanner.rs) | `ignore` クレートを用いた .gitignore 準拠マルチスレッド並列ファイルツリー走査                              |
+| `shell_integration` | [`src-tauri/src/shell_integration.rs`](../../src-tauri/src/shell_integration.rs) | `winreg` クレートによる `.md` 専用 Windows エクスプローラー連携（右クリック / プログラムから開く / 送る） |
 
 ---
 

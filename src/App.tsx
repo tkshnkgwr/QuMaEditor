@@ -459,11 +459,18 @@ export default function App() {
       }
     };
 
+    let cancelled = false;
     const setupListener = async () => {
       try {
-        unlistenOpenFile = await listen<string>('open-file', async (event) => {
+        const fn = await listen<string>('open-file', async (event) => {
+          if (cancelled) return;
           await handleIncomingFilePath(event.payload);
         });
+        if (cancelled) {
+          fn();
+        } else {
+          unlistenOpenFile = fn;
+        }
       } catch (e) {
         console.log('Tauri listen error:', e);
       }
@@ -471,6 +478,7 @@ export default function App() {
 
     setupListener();
     return () => {
+      cancelled = true;
       if (unlistenOpenFile) unlistenOpenFile();
     };
   }, [handleAddOpenedDoc]);
@@ -857,7 +865,7 @@ export default function App() {
         setIsRevisionHistoryOpen={setIsRevisionHistoryOpen}
         onRestoreContent={handleRestoreContent}
         currentDoc={currentDoc}
-        previousDoc={previousDoc}
+        previousDoc={previousDoc ?? null}
         docs={docs}
         openTabIds={openTabIds}
         settings={settings}

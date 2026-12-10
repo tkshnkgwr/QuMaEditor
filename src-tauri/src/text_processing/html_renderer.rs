@@ -403,15 +403,13 @@ pub fn render_markdown_html_native(markdown_text: String, is_dark: bool) -> Resu
 
                 let bq_slice = &raw_events[i + 1..j - 1];
                 let mut callout_found = None;
-                let mut first_text_idx = None;
 
                 for (idx, ev) in bq_slice.iter().enumerate() {
                     match ev {
                         Event::Start(Tag::Paragraph) => continue,
                         Event::Text(t) => {
                             if let Some(info) = parse_callout_header(t) {
-                                callout_found = Some(info);
-                                first_text_idx = Some(idx);
+                                callout_found = Some((info, idx));
                             }
                             break;
                         }
@@ -419,8 +417,7 @@ pub fn render_markdown_html_native(markdown_text: String, is_dark: bool) -> Resu
                     }
                 }
 
-                if let Some(info) = callout_found {
-                    let text_idx = first_text_idx.unwrap();
+                if let Some((info, text_idx)) = callout_found {
                     let callout_start_html = format!(
                         r#"<div class="callout callout-{}" data-callout="{}"><div class="callout-title"><span class="callout-icon">{}</span><span class="callout-title-text">{}</span></div><div class="callout-content">"#,
                         info.kind,

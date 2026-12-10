@@ -35,6 +35,7 @@ impl Default for FileWatcherManager {
 }
 
 impl FileWatcherManager {
+    /// 空のファイル監視マネージャーを新規作成する
     pub fn new() -> Self {
         Self {
             watcher: None,

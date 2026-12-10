@@ -4,6 +4,33 @@
 
 All notable changes and release history for QuMaEditor.
 
+## [1.5.10] - 2026-12-10
+
+### 🚀 Vite 8 / TypeScript 7 Upgrade, Safety Hardening, Editor Split & 100% RustDoc (v1.5.10)
+
+- **Frontend Toolchain Modernization & CI Hardening**:
+  - Upgraded to **Vite 8 (Rolldown)**, **TypeScript 7.0**, `@google/genai` 3.x, `lucide-react` 1.x, and `@types/node` 26.x, accelerating production builds by ~10x (~16s -> ~1.5-3s).
+  - Updated GitHub Actions (`ci.yml` / `release.yml`) to Node.js 22 with `npm ci --legacy-peer-deps`, enforced `cargo clippy` in `release.yml`, and added `.npmrc` and `.gitattributes`.
+- **Safety Hardening, Reliability & Refactoring**:
+  - Added finite/non-negative offset guards, file-shrink slice clamping, and `// SAFETY:` documentation in `mmap_reader.rs`; eliminated production `.unwrap()` in `html_renderer.rs`; removed unused `log` crate.
+  - Added cancellation flags to async Tauri event listeners in `useFileWatcher.ts`, `useWindowDragDrop.ts`, and `App.tsx` to prevent race-condition leaks.
+  - Added root `ErrorBoundary.tsx` and unified `openFolderNative` onto the Specta-generated command.
+  - Extracted Front Matter & AI summary UI into `EditorFrontMatterPanel.tsx`, reducing `Editor.tsx` from 1,058 to 759 lines.
+  - Achieved **100.0% (150/150)** RustDoc coverage on public items and **100.0% (23/23)** module headers, with full EN/JA documentation sync.
+
+## [1.5.9] - 2026-12-10
+
+### 🪟 `.md`-Only Windows Explorer Integration Settings & Toolchain Modernization (v1.5.9)
+
+- **Configurable `.md`-Only Windows Explorer Integration (`shell_integration.rs`, `GeneralTab.tsx`)**:
+  - Replaced legacy startup auto-registration (which targeted all files `*`) with user-controlled toggles under Settings > "General & Appearance" using UAC-free user-scope paths (`HKCU` / `%APPDATA%`).
+  - Supports toggling **`.md` file right-click "Open with QuMaEditor" & "Open with" candidates** together (automatically cleaning up any leftover legacy `*` registry key).
+  - Supports toggling the **"SendTo" menu** shortcut and expanded CLI argument handling (`argv[1..]`) to open multiple files sent at once.
+- **Dependency Updates & Native Toolchain Upgrade (`Cargo.lock`, `package.json`, `.github/workflows/`)**:
+  - Updated Rust dependencies to the latest compatible versions (`tauri 2.13.0`, `wry 0.58.2`, added `winreg 0.55` for Windows registry management).
+  - Upgraded frontend tooling to **Vite 8 (Rolldown)**, **TypeScript 7.0**, `@google/genai` 3.x, and `lucide-react` 1.x, reducing production build time from ~16s to ~1.5s.
+  - Updated GitHub Actions CI/Release workflows to Node.js `22` with `npm ci --legacy-peer-deps` and `.npmrc` for reliable dependency resolution.
+
 ## [1.5.8] - 2026-11-27
 
 ### 🎵 Ambient Sound Overhaul, Pink Noise & Word-Wrap Line Numbers / Line Focus Fixes (v1.5.8)

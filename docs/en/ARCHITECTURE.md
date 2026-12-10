@@ -180,6 +180,7 @@ graph TD
 | `mermaid_validator` | [`src-tauri/src/mermaid_validator.rs`](../../src-tauri/src/mermaid_validator.rs) | Mermaid syntax pre-validation, diagram type detection, and SHA-256 hash calculation for SVG diff caching         |
 | `mmap_reader`       | [`src-tauri/src/mmap_reader.rs`](../../src-tauri/src/mmap_reader.rs)             | OS virtual memory page cache integration via `memmap2` for zero-copy instant opening of massive log files        |
 | `workspace_scanner` | [`src-tauri/src/workspace_scanner.rs`](../../src-tauri/src/workspace_scanner.rs) | Multithreaded parallel directory tree traversal respecting `.gitignore` via `ignore` crate                       |
+| `shell_integration` | [`src-tauri/src/shell_integration.rs`](../../src-tauri/src/shell_integration.rs) | UAC-free `.md`-only Windows Explorer integration (context menu / Open With / SendTo) via `winreg`                |
 
 ---
 

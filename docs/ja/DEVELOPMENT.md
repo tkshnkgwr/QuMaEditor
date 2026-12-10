@@ -101,6 +101,7 @@
 │   │   ├── rope_buffer.rs          # ropey による大容量 Rope 編集バッファ管理
 │   │   ├── search.rs               # 転置インデックス＆rayon 並列ワークスペース検索
 │   │   ├── sync_manager.rs         # 実ファイル・LocalStorage 双方向同期＆mtime 管理
+│   │   ├── shell_integration.rs    # winreg による .md 専用 Windows エクスプローラー連携
 │   │   └── workspace_scanner.rs    # ignore による .gitignore 準拠並列ツリー走査
 │   ├── Cargo.toml                  # Rust依存関係・ビルドプロファイル定義
 │   ├── common_controls_v6.manifest # Windows Common Controls v6 マニフェスト

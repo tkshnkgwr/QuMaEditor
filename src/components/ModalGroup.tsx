@@ -153,7 +153,7 @@ export const ModalGroup: React.FC<ModalGroupProps> = ({
           isOpen={isDiffModalOpen}
           onClose={() => setIsDiffModalOpen(false)}
           activeDoc={currentDoc}
-          previousDoc={previousDoc}
+          previousDoc={previousDoc ?? undefined}
           allDocs={docs}
           openTabIds={openTabIds}
           isDark={isDark}
