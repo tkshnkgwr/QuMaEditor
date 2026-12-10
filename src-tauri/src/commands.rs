@@ -357,3 +357,20 @@ pub fn scan_workspace_tree_native(
 ) -> Result<crate::workspace_scanner::WorkspaceTreeNode, String> {
     crate::workspace_scanner::scan_workspace_tree_native(root_dir, max_depth)
 }
+
+/// Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の現在状態を取得する
+#[tauri::command]
+#[specta::specta]
+pub fn get_shell_integration_state_native(
+) -> Result<crate::shell_integration::ShellIntegrationState, String> {
+    Ok(crate::shell_integration::detect_current_state())
+}
+
+/// Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の状態を OS へ反映する
+#[tauri::command]
+#[specta::specta]
+pub fn apply_shell_integration_state_native(
+    state: crate::shell_integration::ShellIntegrationState,
+) -> Result<crate::shell_integration::ShellIntegrationState, String> {
+    crate::shell_integration::apply_state(&state)
+}

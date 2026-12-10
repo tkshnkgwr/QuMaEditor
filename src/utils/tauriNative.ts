@@ -9,6 +9,7 @@ import type {
   MermaidValidationResult,
   MmapChunkResult,
   WorkspaceTreeNode,
+  ShellIntegrationState,
 } from '../bindings';
 
 export type {
@@ -20,6 +21,7 @@ export type {
   MermaidValidationResult,
   MmapChunkResult,
   WorkspaceTreeNode,
+  ShellIntegrationState,
 };
 
 /**
@@ -634,6 +636,40 @@ export async function scanWorkspaceTreeNative(
   } catch (err) {
     console.warn('Native scanWorkspaceTreeNative failed:', err);
     return null;
+  }
+}
+
+/**
+ * Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の現在状態を取得する
+ */
+export async function getShellIntegrationStateNative(): Promise<ShellIntegrationState | null> {
+  try {
+    const res = await commands.getShellIntegrationStateNative();
+    if (res.status === 'ok') {
+      return res.data;
+    }
+    return null;
+  } catch (err) {
+    console.warn('Native getShellIntegrationStateNative failed:', err);
+    return null;
+  }
+}
+
+/**
+ * Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の状態を OS へ反映する
+ */
+export async function applyShellIntegrationStateNative(
+  state: ShellIntegrationState
+): Promise<{ ok: true; data: ShellIntegrationState } | { ok: false; error: string }> {
+  try {
+    const res = await commands.applyShellIntegrationStateNative(state);
+    if (res.status === 'ok') {
+      return { ok: true, data: res.data };
+    }
+    return { ok: false, error: res.error };
+  } catch (err) {
+    console.warn('Native applyShellIntegrationStateNative failed:', err);
+    return { ok: false, error: String(err) };
   }
 }
 

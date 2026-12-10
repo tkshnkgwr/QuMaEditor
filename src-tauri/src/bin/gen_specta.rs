@@ -46,6 +46,8 @@ fn main() {
             commands::validate_mermaid_syntax_native,
             commands::mmap_read_file_chunk_native,
             commands::scan_workspace_tree_native,
+            commands::get_shell_integration_state_native,
+            commands::apply_shell_integration_state_native,
         ]);
 
     let target_path = if std::path::Path::new("src-tauri").exists() {

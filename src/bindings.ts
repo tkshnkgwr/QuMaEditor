@@ -477,6 +477,28 @@ async scanWorkspaceTreeNative(rootDir: string, maxDepth: number) : Promise<Resul
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
+},
+/**
+ * Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の現在状態を取得する
+ */
+async getShellIntegrationStateNative() : Promise<Result<ShellIntegrationState, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_shell_integration_state_native") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Windows エクスプローラー連携（.md 右クリック / プログラムから開く / 送る）の状態を OS へ反映する
+ */
+async applyShellIntegrationStateNative(state: ShellIntegrationState) : Promise<Result<ShellIntegrationState, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("apply_shell_integration_state_native", { state }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 }
 }
 
@@ -794,6 +816,22 @@ score: number;
  * ヒットした行番号 (1-indexed)
  */
 line_number: number | null }
+/**
+ * エクスプローラー連携の現在の有効/無効状態。
+ */
+export type ShellIntegrationState = { 
+/**
+ * 現在の OS でエクスプローラー連携機能がサポートされているか（Windows のみ true）
+ */
+is_supported: boolean; 
+/**
+ * `.md` ファイルの右クリック「QuMaEditorで開く」および「プログラムから開く」に表示するか
+ */
+open_md_context_menu: boolean; 
+/**
+ * 「送る (SendTo)」メニューに QuMaEditor を追加するか
+ */
+send_to_menu: boolean }
 /**
  * 差分比較結果チャンク
  */

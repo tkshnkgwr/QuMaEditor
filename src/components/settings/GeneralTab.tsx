@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { EditorSettings } from '../../types';
+import {
+  applyShellIntegrationStateNative,
+  getShellIntegrationStateNative,
+  ShellIntegrationState,
+} from '../../utils/tauriNative';
 
 interface GeneralTabProps {
   settings: EditorSettings;
@@ -12,6 +17,46 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
   onUpdateSettings,
   isDark = true,
 }) => {
+  const [shellState, setShellState] = useState<ShellIntegrationState | null>(null);
+  const [shellBusy, setShellBusy] = useState<boolean>(false);
+  const [shellMessage, setShellMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    getShellIntegrationStateNative().then((state) => {
+      if (mounted && state) {
+        setShellState(state);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleToggleShellIntegration = async (
+    key: 'open_md_context_menu' | 'send_to_menu',
+    checked: boolean
+  ) => {
+    if (!shellState || shellBusy) return;
+    const nextState: ShellIntegrationState = {
+      ...shellState,
+      [key]: checked,
+    };
+    setShellBusy(true);
+    setShellMessage(null);
+    const res = await applyShellIntegrationStateNative(nextState);
+    if (res.ok) {
+      setShellState(res.data);
+      setShellMessage({ type: 'ok', text: 'エクスプローラー連携設定を反映しました。' });
+    } else {
+      setShellMessage({
+        type: 'err',
+        text: `反映に失敗しました: ${'error' in res ? res.error : '不明なエラー'}`,
+      });
+    }
+    setShellBusy(false);
+  };
+
   return (
     <div className="space-y-3.5">
       {/* フォントサイズ */}
@@ -301,6 +346,76 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
           <option value="system">💻 システムに合わせる</option>
         </select>
       </div>
+
+      {/* Windows エクスプローラー連携 (.md 専用) */}
+      {shellState?.is_supported && (
+        <div
+          className={`pt-3 mt-1 border-t space-y-2.5 ${
+            isDark ? 'border-slate-800' : 'border-slate-200'
+          }`}
+        >
+          <div>
+            <div className={`font-semibold ${isDark ? 'text-cyan-400' : 'text-cyan-700'}`}>
+              Windows エクスプローラー連携（.md 専用）
+            </div>
+            <div className="text-[10px] text-slate-400 font-sans">
+              管理者権限不要（現在のユーザー領域に登録・削除します）
+            </div>
+          </div>
+
+          <label className="flex items-start gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={shellState.open_md_context_menu}
+              disabled={shellBusy}
+              onChange={(e) => handleToggleShellIntegration('open_md_context_menu', e.target.checked)}
+              className="mt-0.5 accent-cyan-500 cursor-pointer"
+            />
+            <div>
+              <div className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                .md ファイルの右クリック「QuMaEditorで開く」＆「プログラムから開く」に追加
+              </div>
+              <div className="text-[10px] text-slate-400 font-sans">
+                .md 拡張子の右クリックメニューおよび「エディタで開く / プログラムから開く」候補に登録
+              </div>
+            </div>
+          </label>
+
+          <label className="flex items-start gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={shellState.send_to_menu}
+              disabled={shellBusy}
+              onChange={(e) => handleToggleShellIntegration('send_to_menu', e.target.checked)}
+              className="mt-0.5 accent-cyan-500 cursor-pointer"
+            />
+            <div>
+              <div className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                「送る (SendTo)」メニューに QuMaEditor を追加
+              </div>
+              <div className="text-[10px] text-slate-400 font-sans">
+                複数ファイルを選択して右クリック「送る」からまとめて開けます
+              </div>
+            </div>
+          </label>
+
+          {shellMessage && (
+            <div
+              className={`text-[11px] px-2.5 py-1.5 rounded border ${
+                shellMessage.type === 'ok'
+                  ? isDark
+                    ? 'bg-emerald-950/40 border-emerald-800/60 text-emerald-300'
+                    : 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                  : isDark
+                    ? 'bg-rose-950/40 border-rose-800/60 text-rose-300'
+                    : 'bg-rose-50 border-rose-300 text-rose-800'
+              }`}
+            >
+              {shellMessage.text}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

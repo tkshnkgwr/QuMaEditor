@@ -150,6 +150,7 @@ List of completed features and upcoming development tasks for QuMaEditor.
 | 22  | `Preview / Math`       | **LaTeX Mathematical Expression Rendering (KaTeX)** — Support inline `$..$` and block `$$..$$` math rendering and export                     | Low      | 🔲 Proposed  |
 | 23  | `Performance / Editor` | **Virtual Scrolling for Ultra-Large Files** — Windowed rendering DOM virtualization for instant rendering of 100k+ line documents           | Low      | 🔲 Proposed  |
 | 24  | `File / Backup`        | **Local Automatic Backups & Version Snapshot History** — Generational snapshots to safeguard against inadvertent overwrites or loss          | Medium   | ✅ Completed  |
+| 25  | `ZenMode / Editor`     | **Work BGM: Timer-Linked Media Loop Playback** — Loop Settings audio/video files (MP3/WAV/MP4, audio-only without video) during Pomodoro timer        | Medium   | 🔲 Proposed  |
 
 ---
 

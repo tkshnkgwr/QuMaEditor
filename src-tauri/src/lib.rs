@@ -13,6 +13,7 @@ pub mod mmap_reader;
 pub mod proofreading;
 pub mod rope_buffer;
 pub mod search;
+pub mod shell_integration;
 pub mod sync_manager;
 pub mod text_processing;
 pub mod workspace_scanner;
@@ -67,6 +68,8 @@ pub fn export_specta_types() {
             commands::validate_mermaid_syntax_native,
             commands::mmap_read_file_chunk_native,
             commands::scan_workspace_tree_native,
+            commands::get_shell_integration_state_native,
+            commands::apply_shell_integration_state_native,
         ]);
 
     let target_path = if std::path::Path::new("src-tauri").exists() {
@@ -83,42 +86,6 @@ pub fn export_specta_types() {
 #[cfg(not(debug_assertions))]
 pub fn export_specta_types() {}
 
-/// Windows のコンテキストメニュー「QuMaEditorで開く」を自動登録する
-fn register_context_menu_native() -> Result<bool, String> {
-    #[cfg(target_os = "windows")]
-    {
-        let exe_path = std::env::current_exe()
-            .map_err(|e| format!("実行ファイルパス取得失敗: {}", e))?
-            .to_string_lossy()
-            .replace('\'', "''");
-
-        let ps_script = format!(
-            "$key = 'HKCU:\\Software\\Classes\\*\\shell\\QuMaEditor'; \
-            New-Item -Path $key -Force | Out-Null; \
-            Set-ItemProperty -Path $key -Name '(default)' -Value 'QuMaEditorで開く'; \
-            Set-ItemProperty -Path $key -Name 'Icon' -Value '{}'; \
-            $cmdKey = \"$key\\command\"; \
-            New-Item -Path $cmdKey -Force | Out-Null; \
-            Set-ItemProperty -Path $cmdKey -Name '(default)' -Value '\"{}\" \"%1\"';",
-            exe_path, exe_path
-        );
-
-        #[cfg(target_os = "windows")]
-        use std::os::windows::process::CommandExt;
-
-        let _ = std::process::Command::new("powershell")
-            .creation_flags(0x08000000)
-            .args(["-NoProfile", "-Command", &ps_script])
-            .output();
-
-        Ok(true)
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        Ok(false)
-    }
-}
-
 /// Tauri アプリケーションエントリポイント
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -133,20 +100,24 @@ pub fn run() {
                 let _ = window.unminimize();
                 let _ = window.set_focus();
 
-                if argv.len() > 1 {
-                    let file_path = argv[1].clone();
-                    let _ = window.emit("open-file", file_path);
+                for arg_path in argv.iter().skip(1) {
+                    if !arg_path.starts_with('-') && std::path::Path::new(arg_path).exists() {
+                        let _ = window.emit("open-file", arg_path.clone());
+                    }
                 }
             }
         }))
         .setup(|app| {
             let app_handle = app.handle().clone();
             tauri::async_runtime::spawn_blocking(move || {
-                let _ = register_context_menu_native();
-                if let Some(arg_path) = std::env::args().nth(1) {
-                    if !arg_path.starts_with('-') && std::path::Path::new(&arg_path).exists() {
-                        std::thread::sleep(std::time::Duration::from_millis(500));
-                        if let Some(window) = app_handle.get_webview_window("main") {
+                let file_args: Vec<String> = std::env::args()
+                    .skip(1)
+                    .filter(|p| !p.starts_with('-') && std::path::Path::new(p).exists())
+                    .collect();
+                if !file_args.is_empty() {
+                    std::thread::sleep(std::time::Duration::from_millis(500));
+                    if let Some(window) = app_handle.get_webview_window("main") {
+                        for arg_path in file_args {
                             let _ = window.emit("open-file", arg_path);
                         }
                     }
@@ -198,6 +169,8 @@ pub fn run() {
             commands::validate_mermaid_syntax_native,
             commands::mmap_read_file_chunk_native,
             commands::scan_workspace_tree_native,
+            commands::get_shell_integration_state_native,
+            commands::apply_shell_integration_state_native,
         ])
         .run(tauri::generate_context!())
         .expect("QuMaEditor ネイティブアプリの起動に失敗しました");
